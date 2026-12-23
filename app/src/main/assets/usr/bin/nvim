@@ -1,0 +1,7 @@
+#!/system/bin/sh
+PREFIX="${PREFIX:-/data/user/0/com.wiji.nvimdroid/files/usr}"
+LD_LIBRARY_PATH="$PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+LD_PRELOAD="${LD_PRELOAD:+$LD_PRELOAD:}$PREFIX/lib/libluajit.so"
+VIMRUNTIME="$PREFIX/share/nvim/runtime"
+export LD_LIBRARY_PATH LD_PRELOAD VIMRUNTIME PREFIX
+exec "$PREFIX/libexec/nvim/nvim" "$@"

@@ -1,4 +1,4 @@
-# Neo Android (`com.wiji.nvimdroid`)
+# Neo Android 
 
 Standalone Neovim + LazyVim (minimal, offline, Android-tuned) APK with in-app
 keybar, full QWERTY/Vim keyboard, and one-tap macros (`SAVE`, `WQ`, `UNDO`, …).

@@ -74,8 +74,21 @@ require("lazy").setup({
   },
 })
 
+-- GUI settings from the Android app (files/home/.config/nvim/lua/neo_settings.lua)
+local ok, neo = pcall(require, "neo_settings")
+if ok and type(neo) == "table" then
+  vim.o.wrap = neo.wrap ~= false
+  vim.o.number = neo.numbers ~= false
+  if neo.theme and neo.theme ~= "" then
+    pcall(vim.cmd.colorscheme, neo.theme)
+  end
+end
+
 -- LazyVim core options/keymaps/autocmds from ~/.config/nvim/lua/config/*
 require("lazyvim.config").init()
+if ok and type(neo) == "table" and neo.theme and neo.theme ~= "" then
+  pcall(vim.cmd.colorscheme, neo.theme)
+end
 
 -- Register :Lazy etc. immediately (VeryLazy event may not fire in minimal offline spec)
 require("lazy.view.commands").setup()

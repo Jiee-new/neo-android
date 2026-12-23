@@ -1,9 +1,10 @@
 # HANDOFF — neo-android (2026-12-23)
 
 ## Yang sudah jalan
-- APK `build/neo-android.apk` (~30 MB, signed debug) **ter-install di HP**
+- APK `build/neo-android.apk` (~31 MB, signed debug) **ter-install di HP**
   (`com.wiji.nvimdroid`), Neovim 0.13.0 + LazyVim 16.0.3 core + Tokyonight
-  **berhasil jalan offline** di OPPO CPH2239 (Android 11).
+  **berhasil jalan offline**. Universal Android API 24+ arm64-v8a; **tested on**
+  OPPO CPH2239 (A54 5G), Android 11.
 - Terminal emulator: source `termux-app v0.118.3` (`terminal-emulator` +
   `terminal-view`), PTY via `libs/libtermux.so`.
 - In-app keyboard QWERTY 10 kolom + SHIFT/SYM/CTRL/ALT/SPACE/ENTER/ESC/BS,
@@ -43,8 +44,22 @@
       `EXPL`, `FIND`, `NEXT` (bar bisa di-scroll ke kanan).
 - [ ] Uji `which-key`, `indent-blankline`, Ctrl+key dari keybar, SYM layer,
       dan tombol `-`/`+` (font size).
-- [ ] Permission `/sdcard` (`READ/WRITE_EXTERNAL_STORAGE` + runtime request)
-      supaya bisa edit file di penyimpanan HP, bukan cuma `files/home/`.
+- [x] GUI Settings (`SettingsActivity` + `Prefs.java`): font size, wrap,
+      line numbers, colorscheme, **use system keyboard**, show keybar/shortcuts.
+      Lua bridge: `files/home/.config/nvim/lua/neo_settings.lua` (dibaca `init.lua`).
+- [x] Swipe dari tepi kiri (x < 110dp, hindari zona back gesture sistem
+      x < ~60px) → file manager drawer (`HOME` / `SDCARD` / `UP` / `CLOSE`),
+      tap file → `:e <path>`.
+- [x] Izin `/sdcard` (`READ/WRITE_EXTERNAL_STORAGE` + runtime request +
+      `requestLegacyExternalStorage="true"`) sudah aktif & teruji listing SDCARD.
+- [x] **Fix keyboard sistem**: `TerminalView.setFocusableInTouchMode(true)` +
+      `shouldEnforceCharBasedInput()` = `Prefs.systemKeyboard()` (mengubah
+      `EditorInfo.inputType` dari `TYPE_NULL` ke char-based) + `showSoftInput(SHOW_FORCED)`.
+      Hacker's Keyboard muncul & input masuk ke Neovim (verified).
+- [x] UI modern + ikon: header badge "N" + tombol ◧/⚙, shortcut chip 2×6
+      berikon, keycap rounded, switch merah/abu di settings.
+- [ ] Uji sisa shortcut (`WQ`, `UNDO`, `REDO`, `DD`, `YY`, `P`, `EXPL`, `FIND`,
+      `NEXT`) satu per satu.
 - [ ] Simpan file terakhir dibuka (SharedPreferences) & tombol `NEW`/`SAVE AS`.
 - [ ] Pertimbangkan `android:requestLegacyExternalStorage="true"` (targetSdk 30).
 - [ ] **Commit & push ke GitHub**: remote `origin` =

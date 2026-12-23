@@ -283,7 +283,7 @@ public class MainActivity extends Activity
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setPadding(Math.round(4 * d), Math.round(4 * d), Math.round(4 * d), Math.round(4 * d));
-        for (String a : new String[] { "SAVE", "WQ", "UNDO", "REDO", "DD", "YY", "P", "EXPL", "FIND", "NEXT", "VSPLIT" }) {
+        for (String a : new String[] { "SAVE", "WQ", "UNDO", "REDO", "DD", "YY", "P", "EXPL", "FIND", "NEXT", "LAZY" }) {
             Button b = new Button(this);
             b.setText(a);
             b.setTextSize(10);
@@ -304,7 +304,7 @@ public class MainActivity extends Activity
         switch (a) {
             case "SAVE":   macro("w"); break;
             case "WQ":     macro("wq"); break;
-            case "VSPLIT": macro("vsplit"); break;
+            case "LAZY":   macro("Lazy"); break;
             case "UNDO":   escThen(KeyEvent.KEYCODE_U, 0); break;
             case "REDO":   escThen(KeyEvent.KEYCODE_R, KeyEvent.META_CTRL_ON); break;
             case "DD":

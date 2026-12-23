@@ -35,10 +35,12 @@
 7. `android:extractNativeLibs="true"` + `zipalign -p` + `zip -0` untuk `lib/`.
 
 ## Yang belum selesai / berikutnya
+- [x] `:Lazy` dashboard terverifikasi via tombol `LAZY`: **5 plugins loaded**
+      (`indent-blankline.nvim`, `lazy.nvim`, `LazyVim`, `tokyonight.nvim`,
+      `which-key.nvim`), total ~254 ms, offline. (`require("lazy.view.commands").setup()`
+      wajib dipanggil di `init.lua` agar `:Lazy` terdaftar.)
 - [ ] Uji shortcut action bar lainnya: `WQ`, `UNDO`, `REDO`, `DD`, `YY`, `P`,
-      `EXPL`, `FIND`, `NEXT`, `VSPLIT` (bar bisa di-scroll ke kanan).
-- [ ] Uji `:Lazy` dashboard (dulu sempat `E492` karena `lazy.setup` belum
-      ter-load; sekarang sudah ter-load, perlu verifikasi ulang).
+      `EXPL`, `FIND`, `NEXT` (bar bisa di-scroll ke kanan).
 - [ ] Uji `which-key`, `indent-blankline`, Ctrl+key dari keybar, SYM layer,
       dan tombol `-`/`+` (font size).
 - [ ] Permission `/sdcard` (`READ/WRITE_EXTERNAL_STORAGE` + runtime request)

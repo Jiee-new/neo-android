@@ -76,3 +76,6 @@ require("lazy").setup({
 
 -- LazyVim core options/keymaps/autocmds from ~/.config/nvim/lua/config/*
 require("lazyvim.config").init()
+
+-- Register :Lazy etc. immediately (VeryLazy event may not fire in minimal offline spec)
+require("lazy.view.commands").setup()
